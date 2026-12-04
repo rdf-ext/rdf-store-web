@@ -157,11 +157,11 @@ describe('rdf-store-web', () => {
 
       nock(origin)
         .post(path)
-        .reply(async function (url, body, callback) {
-          const mediaType = this.req.headers['content-type']
-          result = await rdf.io.dataset.fromText(mediaType, body)
+        .reply(async request => {
+          const mediaType = request.headers.get('content-type')
+          result = await rdf.io.dataset.fromText(mediaType, await request.text())
 
-          callback(null, [201])
+          return [201]
         })
 
       const store = new WebStore()
@@ -245,11 +245,11 @@ describe('rdf-store-web', () => {
 
       nock(origin)
         .put(path)
-        .reply(async function (url, body, callback) {
-          const mediaType = this.req.headers['content-type']
-          result = await rdf.io.dataset.fromText(mediaType, body)
+        .reply(async request => {
+          const mediaType = request.headers.get('content-type')
+          result = await rdf.io.dataset.fromText(mediaType, await request.text())
 
-          callback(null, [201])
+          return [201]
         })
 
       const store = new WebStore()
@@ -337,11 +337,11 @@ describe('rdf-store-web', () => {
 
       nock(origin)
         .put(path)
-        .reply(async function (url, body, callback) {
-          const mediaType = this.req.headers['content-type']
-          result = await rdf.io.dataset.fromText(mediaType, body)
+        .reply(async request => {
+          const mediaType = request.headers.get('content-type')
+          result = await rdf.io.dataset.fromText(mediaType, await request.text())
 
-          callback(null, [201])
+          return [201]
         })
 
       const store = new WebStore()
